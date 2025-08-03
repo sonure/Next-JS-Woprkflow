@@ -1,0 +1,33 @@
+name: Next JS Build with Caching and Artifacts
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+       - name: Checkout Repository
+         uses: actions/checkout@v4.2.2
+
+       - name: Setup Node Js
+         uses: actions/setup-node@v3.9.1
+         with:
+           node-version: 22.x
+           cache: 'npn'
+
+       - name: Install Dependencies
+         run: npn install
+
+       - name: Build next js app
+         run: npn run build
+       
+
+       - name: Upload Build Artifacts
+         uses: actions/upload-artifact@v4.6.2
+         with:
+           name: nextjs-build
+           path: out/
+           
